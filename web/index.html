@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Монитор дивидендов</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>Монитор дивидендов</h1>
+        <p>Российские акции, плановые выплаты и ожидаемые суммы по вашему портфелю.</p>
+      </div>
+      <div class="updated" id="updatedAt">Данные Snowball</div>
+    </header>
+
+    <section class="layout">
+      <aside class="panel portfolio-panel">
+        <div class="panel-title">
+          <h2>Портфель</h2>
+          <span>тикеры MOEX</span>
+        </div>
+
+        <form id="portfolioForm">
+          <div class="rows" id="holdingRows"></div>
+          <button class="ghost-button" type="button" id="addRow">+ Добавить позицию</button>
+          <button class="primary-button" type="submit">Посчитать</button>
+        </form>
+
+        <div class="summary-card">
+          <span id="sideTotalLabel">Итого по будущим выплатам</span>
+          <strong id="sideTotal">0 ₽</strong>
+          <small id="sideCount">Добавьте тикеры и нажмите расчет</small>
+        </div>
+
+        <div class="source-note">
+          Источник: Snowball Income, календарь дивидендов MOEX. Суммы считаются как дивиденд на акцию × количество акций из portfolio.json.
+        </div>
+      </aside>
+
+      <section class="content">
+        <div class="metrics">
+          <article class="metric">
+            <span id="eventLabel">Выплаты в срезе</span>
+            <strong id="eventCount">0</strong>
+            <small id="eventHint">записей</small>
+          </article>
+          <article class="metric">
+            <span id="totalLabel">Сумма</span>
+            <strong id="futureTotal">0 ₽</strong>
+            <small id="futureCount">0 событий</small>
+          </article>
+          <article class="metric">
+            <span>Позиций</span>
+            <strong id="pastTotal">0</strong>
+            <small>из portfolio.json</small>
+          </article>
+        </div>
+
+        <section class="panel filter-panel">
+          <div class="panel-title">
+            <h2>Фильтр выплат</h2>
+            <span id="filterHint">по датам выплат</span>
+          </div>
+          <div class="filter-tags" id="filterTags">
+            <button class="filter-chip" type="button" data-filter="paidYear">Выплачено в этом году</button>
+            <button class="filter-chip active" type="button" data-filter="yearAll">Выплачено + будет в этом году</button>
+            <button class="filter-chip" type="button" data-filter="nextYear">Будет в следующем году</button>
+            <button class="filter-chip" type="button" data-filter="allFuture">Все будущие выплаты</button>
+          </div>
+        </section>
+
+        <section class="panel chart-panel">
+          <div class="panel-title">
+            <h2 id="chartTitle">График будущих выплат</h2>
+            <span>по месяцам</span>
+          </div>
+          <div id="chart" class="chart empty-state">После расчета здесь появится график выплат.</div>
+        </section>
+
+        <section class="panel table-panel">
+          <div class="panel-title">
+            <h2 id="tableTitle">Календарь выплат</h2>
+            <span id="tableHint">даты выплат</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Дата</th>
+                  <th>Тикер</th>
+                  <th>Компания</th>
+                  <th>Акций</th>
+                  <th>Дивиденд</th>
+                  <th>Сумма</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody id="eventsBody">
+                <tr><td colspan="7" class="empty-cell">Нет данных для отображения</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="warnings" id="warnings" hidden></section>
+      </section>
+    </section>
+  </main>
+
+  <template id="rowTemplate">
+    <div class="holding-row">
+      <label>
+        <span>Тикер</span>
+        <input name="ticker" autocomplete="off" placeholder="SBER">
+      </label>
+      <label>
+        <span>Акций</span>
+        <input name="shares" inputmode="decimal" placeholder="100">
+      </label>
+      <button type="button" class="remove-row" aria-label="Удалить позицию">×</button>
+    </div>
+  </template>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
